@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tunisian-customs-copilot"
+version = "0.1.0"
+description = "Applied AI copilot for Tunisian customs document extraction, audit reconciliation, and tariff RAG."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # 1. Orchestration & Model Clients
+    "langgraph>=0.3.0",
+    "langchain-core>=0.3.0",
+    "openai>=1.60.0",
+    "google-genai>=1.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    # 2. Document Processing & Exact Math
+    "pymupdf>=1.25.0",
+    "pillow>=11.0.0",
+    "numpy>=2.0.0",
+    # 3. Retrieval
+    "rank-bm25>=0.2.2",
+    # 4. Serving & Demo UI
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "gradio>=5.0.0",
+    "slowapi>=0.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "reportlab>=4.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/customs_copilot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["customs_copilot"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["fitz.*", "rank_bm25.*", "slowapi.*", "gradio.*", "reportlab.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
