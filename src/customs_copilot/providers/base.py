@@ -16,11 +16,7 @@ class ParsedBlock(BaseModel):
 
 
 class ModelProvider(Protocol):
-    async def parse_page_image(
-        self,
-        image_bytes: bytes,
-        page_number: int,
-    ) -> list[ParsedBlock]:
+    async def parse_page_image(self, image_bytes: bytes, page_number: int) -> list[ParsedBlock]:
         """Extract layout blocks, tables, and normalized bounding boxes from a PDF page PNG."""
         ...
 
@@ -29,23 +25,21 @@ class ModelProvider(Protocol):
         prompt: str,
         response_model: type[T],
         image_bytes: bytes | None = None,
+        system_prompt: str | None = None,
     ) -> T:
         """Return a validated Pydantic model from text and/or an optional page image."""
         ...
 
-    async def embed_texts(
-        self,
-        texts: list[str],
-        input_type: str = "passage",
-    ) -> list[list[float]]:
+    async def embed_texts(self, texts: list[str], input_type: str = "passage") -> list[list[float]]:
         """Generate dense embedding vectors for tariff documents or search queries."""
         ...
 
     async def rerank(
-        self,
-        query: str,
-        passages: list[str],
-        top_k: int = 5,
+        self, query: str, passages: list[str], top_k: int = 5
     ) -> list[tuple[int, float]]:
         """Return (original_index, relevance_score) pairs sorted descending."""
+        ...
+
+    async def close(self) -> None:
+        """Release underlying HTTP connections."""
         ...

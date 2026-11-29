@@ -28,6 +28,7 @@ dependencies = [
     "gradio>=5.0.0",
     "slowapi>=0.1.9",
     "httpx>=0.29.0",
+    "pypdfium2>=5.15.2",
 ]
 
 [dependency-groups]
@@ -60,6 +61,7 @@ plugins = ["pydantic.mypy"]
 [[tool.mypy.overrides]]
 module = ["fitz.*", "rank_bm25.*", "slowapi.*", "gradio.*", "reportlab.*"]
 ignore_missing_imports = true
+disable_error_code = ["no-untyped-call"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

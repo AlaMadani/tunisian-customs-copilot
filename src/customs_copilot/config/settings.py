@@ -18,10 +18,16 @@ class Settings(BaseSettings):
     # NVIDIA NIM (OpenAI-compatible endpoint)
     nvidia_api_key: SecretStr
     nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
-    nim_parse_model: str = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+    nvidia_parse_url: str = "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-parse/parse"
+    nvidia_rerank_url: str = (
+        "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking"
+    )
     nim_llm_model: str = "mistralai/mistral-large-4-1t-a52b"
+    nim_reasoning_model: str = "mistralai/mistral-large-4-1t-a52b"
     nim_embed_model: str = "nvidia/nemotron-3.5-embed-1b"
-    nim_rerank_model: str = "nvidia/nemotron-3.5-lightning-30b-a3bb"
+    nim_rerank_model: str = "nvidia/nemotron-3.5-rerank-8b"
+    nim_parse_fallback_to_vision: bool = True
+    nim_timeout_seconds: float = 90.0
 
     # Optional Gemini backend for side-by-side evals
     gemini_api_key: SecretStr | None = None
