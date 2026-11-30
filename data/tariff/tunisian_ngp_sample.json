@@ -1,0 +1,341 @@
+[
+    {
+        "ngp_code": "8501510000",
+        "hs6_code": "850151",
+        "chapter": "85",
+        "description_fr": "Moteurs à courant alternatif polyphasés d'une puissance n'excédant pas 750 W",
+        "description_en": "Multi-phase AC electric motors of an output not exceeding 750 W",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (Ministere du Commerce)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)",
+            "GAFTA (0% DD)"
+        ],
+        "notes": "Low-power three-phase AC motors <= 0.75 kW."
+    },
+    {
+        "ngp_code": "8501522000",
+        "hs6_code": "850152",
+        "chapter": "85",
+        "description_fr": "Moteurs à courant alternatif polyphasés d'une puissance excédant 750 W mais n'excédant pas 75 kW (1 kW à 7,5 kW)",
+        "description_en": "Multi-phase AC electric motors of an output exceeding 750 W but not exceeding 75 kW (industrial induction motors)",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (Ministere du Commerce)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)",
+            "GAFTA (0% DD)"
+        ],
+        "notes": "Standard industrial three-phase induction motors, e.g. 5.5 kW, 15 kW, IE3."
+    },
+    {
+        "ngp_code": "8413702100",
+        "hs6_code": "841370",
+        "chapter": "84",
+        "description_fr": "Pompes centrifuges submersibles monocellulaires pour liquides",
+        "description_en": "Submersible single-stage centrifugal pumps for liquids",
+        "duty_rate_dd": "15.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (Ministere du Commerce)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Industrial and agricultural submersible centrifugal water pumps."
+    },
+    {
+        "ngp_code": "8413810000",
+        "hs6_code": "841381",
+        "chapter": "84",
+        "description_fr": "Autres pompes pour liquides (non centrifuges, volumétriques ou hydrauliques)",
+        "description_en": "Other liquid pumps, non-centrifugal hydraulic or dosing pumps",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Excludes centrifugal pumps under 8413.70."
+    },
+    {
+        "ngp_code": "8504408400",
+        "hs6_code": "850440",
+        "chapter": "85",
+        "description_fr": "Onduleurs statiques (convertisseurs continu/alternatif) pour installations photovoltaïques",
+        "description_en": "Static inverters (DC to AC converters) for solar photovoltaic installations",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "ANME Homologation",
+            "Controle Technique"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Solar inverters, hybrid inverters, and variable frequency drives."
+    },
+    {
+        "ngp_code": "8541430000",
+        "hs6_code": "854143",
+        "chapter": "85",
+        "description_fr": "Cellules photovoltaïques assemblées en modules ou constituées en panneaux solaires",
+        "description_en": "Photovoltaic cells assembled in modules or made up into solar panels",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "7.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "ANME Attestation de Conformite"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "HS 2022 code 8541.43 replaces legacy 8541.40 for assembled solar panels."
+    },
+    {
+        "ngp_code": "8471300000",
+        "hs6_code": "847130",
+        "chapter": "84",
+        "description_fr": "Machines automatiques de traitement de l'information portatives d'un poids n'excédant pas 10 kg (ordinateurs portables)",
+        "description_en": "Portable automatic data processing machines weighing not more than 10 kg (laptops, notebooks)",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "7.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "CERT Homologation Radio/WiFi"
+        ],
+        "preferential_regimes": [
+            "ITA / MFN 0%"
+        ],
+        "notes": "Laptops and notebooks with integrated keyboard and screen."
+    },
+    {
+        "ngp_code": "8471500000",
+        "hs6_code": "847150",
+        "chapter": "84",
+        "description_fr": "Unités de traitement autres que celles des n° 8471.41 ou 8471.49 (serveurs informatiques rackables)",
+        "description_en": "Processing units other than portable laptops (rackmount servers, enterprise compute nodes)",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "7.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "CERT (si module sans fil integre)"
+        ],
+        "preferential_regimes": [
+            "ITA / MFN 0%"
+        ],
+        "notes": "Data center servers, GPU compute servers, workstations without display."
+    },
+    {
+        "ngp_code": "8517620000",
+        "hs6_code": "851762",
+        "chapter": "85",
+        "description_fr": "Appareils pour la réception, la conversion et l'émission de voix, d'images ou d'autres données (routeurs, commutateurs réseau)",
+        "description_en": "Machines for reception, conversion and transmission of voice, images or data (network switches, routers, gateways)",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "CERT Homologation Telecom",
+            "ANCE (si chiffrement)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Ethernet switches, enterprise routers, 4G/5G modems; encryption hardware requires ANCE approval."
+    },
+    {
+        "ngp_code": "8544499100",
+        "hs6_code": "854449",
+        "chapter": "85",
+        "description_fr": "Conducteurs électriques en cuivre pour une tension n'excédant pas 1000 V, non munis de pièces de connexion",
+        "description_en": "Insulated copper electric conductors for voltage not exceeding 1000 V, not fitted with connectors",
+        "duty_rate_dd": "20.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (INNORPI / NT Normes)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Industrial copper power cables on drums without plugs."
+    },
+    {
+        "ngp_code": "8544700000",
+        "hs6_code": "854470",
+        "chapter": "85",
+        "description_fr": "Câbles de fibres optiques gainées individuellement",
+        "description_en": "Optical fibre cables made up of individually sheathed fibres",
+        "duty_rate_dd": "15.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Single-mode and multi-mode fiber optic telecom cables."
+    },
+    {
+        "ngp_code": "8708309100",
+        "hs6_code": "870830",
+        "chapter": "87",
+        "description_fr": "Freins et servofreins et leurs parties pour véhicules automobiles (disques et plaquettes de frein)",
+        "description_en": "Brakes and servo-brakes and parts thereof for motor vehicles (brake discs and brake pads)",
+        "duty_rate_dd": "20.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (Pieces de rechange auto)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Automotive aftermarket and OEM brake discs, pads, calipers."
+    },
+    {
+        "ngp_code": "8708999700",
+        "hs6_code": "870899",
+        "chapter": "87",
+        "description_fr": "Autres parties et accessoires de véhicules automobiles n.d.a.",
+        "description_en": "Other parts and accessories of motor vehicles not elsewhere specified",
+        "duty_rate_dd": "20.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Residual automotive spare parts; use specific 8708 subheadings when applicable."
+    },
+    {
+        "ngp_code": "9018908400",
+        "hs6_code": "901890",
+        "chapter": "90",
+        "description_fr": "Instruments et appareils pour la médecine, la chirurgie, l'art dentaire ou l'art vétérinaire",
+        "description_en": "Medical, surgical, dental or veterinary instruments and appliances",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "7.0",
+        "fodec_rate": "0.0",
+        "special_controls": [
+            "Autorisation Ministere de la Sante (DPM / AMR)"
+        ],
+        "preferential_regimes": [
+            "Exempt / Medical Equipment"
+        ],
+        "notes": "Requires prior Ministry of Health import authorization (AMR)."
+    },
+    {
+        "ngp_code": "3901109000",
+        "hs6_code": "390110",
+        "chapter": "39",
+        "description_fr": "Polyéthylène d'une densité inférieure à 0,94 (PEBD / LDPE) sous formes primaires en granulés",
+        "description_en": "Polyethylene having a specific gravity of less than 0.94 (LDPE) in primary forms, pellets or granules",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)",
+            "GAFTA (0% DD)"
+        ],
+        "notes": "Raw polymer resin pellets for plastic film and packaging extrusion."
+    },
+    {
+        "ngp_code": "7216321100",
+        "hs6_code": "721632",
+        "chapter": "72",
+        "description_fr": "Profilés en fer ou en aciers non alliés en I (IPE), laminés à chaud, hauteur >= 80 mm",
+        "description_en": "Hot-rolled I-sections (IPE steel beams) of iron or non-alloy steel, height 80 mm or more",
+        "duty_rate_dd": "15.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique (Normes acier construction)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Structural steel beams for construction."
+    },
+    {
+        "ngp_code": "5209420000",
+        "hs6_code": "520942",
+        "chapter": "52",
+        "description_fr": "Tissus de coton dits Denim contenant >= 85% de coton, d'un poids excédant 200 g/m2",
+        "description_en": "Woven denim fabrics of cotton, containing 85% or more cotton by weight, weighing more than 200 g/m2",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)",
+            "Regime Off-shore / Perfectionnement Actif"
+        ],
+        "notes": "Commonly imported under suspension regime for Tunisian textile exporters."
+    },
+    {
+        "ngp_code": "8481808100",
+        "hs6_code": "848180",
+        "chapter": "84",
+        "description_fr": "Robinets à boisseau sphérique et vannes industrielles pour tuyauteries",
+        "description_en": "Ball valves and industrial shut-off valves for pipes, boiler shells, tanks",
+        "duty_rate_dd": "15.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Stainless steel or brass industrial ball and gate valves."
+    },
+    {
+        "ngp_code": "8421210000",
+        "hs6_code": "842121",
+        "chapter": "84",
+        "description_fr": "Appareils pour la filtration ou l'épuration des eaux",
+        "description_en": "Machinery and apparatus for filtering or purifying water (reverse osmosis, industrial filters)",
+        "duty_rate_dd": "0.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Industrial water filtration skids and reverse osmosis purification units."
+    },
+    {
+        "ngp_code": "8507600000",
+        "hs6_code": "850760",
+        "chapter": "85",
+        "description_fr": "Accumulateurs électriques au lithium-ion (batteries de stockage d'énergie)",
+        "description_en": "Lithium-ion electric accumulators (energy storage battery packs, LiFePO4)",
+        "duty_rate_dd": "15.0",
+        "vat_rate_tva": "19.0",
+        "fodec_rate": "1.0",
+        "special_controls": [
+            "Controle Technique",
+            "Declaration Matieres Dangereuses (UN3480/UN3481)"
+        ],
+        "preferential_regimes": [
+            "EU-TN EUR.1 (0% DD)"
+        ],
+        "notes": "Requires IMDG/IATA dangerous goods compliance for sea/air freight."
+    }
+]

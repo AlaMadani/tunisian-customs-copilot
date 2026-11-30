@@ -8,8 +8,10 @@ from customs_copilot.schemas.documents import (
     BillOfLading,
     BoundingBox,
     CommercialInvoice,
-    DocumentType as DocumentType,
     PackingList,
+)
+from customs_copilot.schemas.documents import (
+    DocumentType as DocumentType,
 )
 
 DetectedDocumentType = DocumentType | Literal["unknown"]

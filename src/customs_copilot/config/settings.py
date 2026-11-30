@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr
@@ -37,6 +38,9 @@ class Settings(BaseSettings):
     max_reextraction_retries: int = Field(default=2, ge=0, le=5)
     weight_tolerance_pct: float = Field(default=0.02, ge=0.0, le=0.1)
     amount_tolerance_abs: float = Field(default=0.05, ge=0.0)
+
+    tariff_data_path: Path = Path("data/tariff/tunisian_ngp_sample.json")
+    tariff_cache_dir: Path = Path(".cache/tariff")
 
 
 @lru_cache(maxsize=1)
