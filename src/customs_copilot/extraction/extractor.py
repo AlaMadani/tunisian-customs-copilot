@@ -96,7 +96,10 @@ async def extract_document_from_pdf(
         raise ValueError(f"PDF '{doc_name}' produced 0 rendered pages.")
 
     pages_blocks = await asyncio.gather(
-        *(provider.parse_page_image(png, page_number=i + 1) for i, png in enumerate(page_pngs))
+        *(
+            provider.parse_page_image(png, page_number=i + 1)
+            for i, png in enumerate(page_pngs)
+        )
     )
     all_blocks: list[ParsedBlock] = [blk for page in pages_blocks for blk in page]
     parser_used = (
@@ -110,7 +113,7 @@ async def extract_document_from_pdf(
         doc_type = forced_doc_type
         confidence = 1.0
     else:
-        clf = await classify_document(provider, pages_blocks[0], page_pngs[0])
+        clf = await classify_document(provider, pages_blocks[0], first_page_png=None)
         doc_type = clf.doc_type
         confidence = clf.confidence
 
@@ -129,7 +132,8 @@ async def extract_document_from_pdf(
 
     schema_cls = SCHEMA_BY_DOC_TYPE[doc_type]
     combined_markdown = "\n\n".join(
-        f"=== PAGE {i + 1} ===\n" + "\n\n".join(b.text for b in blocks if b.text.strip())
+        f"=== PAGE {i + 1} ===\n"
+        + "\n\n".join(b.text for b in blocks if b.text.strip())
         for i, blocks in enumerate(pages_blocks)
     )
     extraction_prompt = (
@@ -145,7 +149,7 @@ async def extract_document_from_pdf(
     typed_model = await provider.extract_structured(
         prompt=extraction_prompt,
         response_model=schema_cls,
-        image_bytes=page_pngs[0],
+        image_bytes=None if combined_markdown.strip() else page_pngs[0],
     )
 
     data_dict = typed_model.model_dump(mode="json")

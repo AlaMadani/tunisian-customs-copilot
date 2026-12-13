@@ -12,12 +12,16 @@ from customs_copilot.schemas.documents import BoundingBox
 
 def render_pdf_to_pngs(
     pdf_source: bytes | str | Path,
-    dpi: int = 250,
-    max_dimension: int = 2048,
+    dpi: int = 180,
+    max_dimension: int = 1600,
     max_pages: int = 12,
 ) -> list[bytes]:
     """Render each PDF page to PNG bytes using PyMuPDF, capped at max_dimension."""
-    pdf_bytes = Path(pdf_source).read_bytes() if isinstance(pdf_source, (str, Path)) else pdf_source
+    pdf_bytes = (
+        Path(pdf_source).read_bytes()
+        if isinstance(pdf_source, (str, Path))
+        else pdf_source
+    )
     doc: Any = fitz.Document(stream=pdf_bytes, filetype="pdf")
     zoom = dpi / 72.0
     matrix: Any = fitz.Matrix(zoom, zoom)
@@ -31,7 +35,9 @@ def render_pdf_to_pngs(
             pil_img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
             if max(pil_img.size) > max_dimension:
-                pil_img.thumbnail((max_dimension, max_dimension), Image.Resampling.LANCZOS)
+                pil_img.thumbnail(
+                    (max_dimension, max_dimension), Image.Resampling.LANCZOS
+                )
 
             buf = io.BytesIO()
             pil_img.save(buf, format="PNG", optimize=True)
