@@ -89,3 +89,10 @@ async def run_dossier_pipeline(
     if not isinstance(result, DossierAuditResult):
         raise RuntimeError("Workflow completed without producing a DossierAuditResult.")
     return result
+
+
+__all__ = [
+    "DossierAuditResult",
+    "build_dossier_graph",
+    "run_dossier_pipeline",
+]

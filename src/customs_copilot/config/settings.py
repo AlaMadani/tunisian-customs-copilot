@@ -47,6 +47,16 @@ class Settings(BaseSettings):
     tariff_cache_dir: Path = Path(".cache/tariff")
 
 
+    # FastAPI & Demo Protection
+    api_rate_limit_requests: int = Field(default=10, ge=1, le=1000)
+    api_rate_limit_window_seconds: int = Field(default=3600, ge=10)
+    max_upload_files: int = Field(default=6, ge=1, le=20)
+    max_upload_file_mb: int = Field(default=10, ge=1, le=50)
+    max_stored_dossiers: int = Field(default=100, ge=10, le=1000)
+    sample_dossier_dir: Path = Path("data/samples")
+    sample_cache_path: Path = Path("data/samples/cached_demo_result.json")
+
+
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()

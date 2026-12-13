@@ -1,0 +1,917 @@
+{
+  "dossier_id": "DEMO-DOSSIER-2026-0842",
+  "status": "BLOCKED_CRITICAL_ERRORS",
+  "documents": {
+    "invoice": {
+      "invoice_number": "INV-2026-0842",
+      "invoice_date": "2026-11-18",
+      "exporter_name": "MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY",
+      "importer_name": "STE TUNISIENNE INDUSTRIE SARL, ZI Ben Arous, TUNISIA",
+      "currency": "EUR",
+      "incoterm": "CIF",
+      "freight_cost": "850.00",
+      "insurance_cost": "150.00",
+      "declared_total": "15800.00",
+      "line_items": [
+        {
+          "line_number": 1,
+          "description": "Centrifugal Water Pumps",
+          "declared_hs_code": "8413.70.21",
+          "country_of_origin": "IT",
+          "quantity": "10",
+          "unit": "PCS",
+          "unit_price": "1250.00",
+          "line_total": "12500.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          }
+        },
+        {
+          "line_number": 2,
+          "description": "Industrial Brass Valves",
+          "declared_hs_code": "8481.80.99",
+          "country_of_origin": "IT",
+          "quantity": "20",
+          "unit": "PCS",
+          "unit_price": "85.00",
+          "line_total": "1700.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          }
+        }
+      ]
+    },
+    "packing_list": {
+      "packing_list_number": "PL-2026-0842",
+      "invoice_reference": "INV-2026-0842",
+      "total_packages": 12,
+      "total_net_weight_kg": "1240",
+      "total_gross_weight_kg": "1420",
+      "bbox": {
+        "page": 1,
+        "xmin": 0.0576,
+        "ymin": 0.0797,
+        "xmax": 0.3125,
+        "ymax": 0.0922
+      }
+    },
+    "bill_of_lading": {
+      "bl_number": "MSCU-TN-994821",
+      "port_of_loading": null,
+      "port_of_discharge": null,
+      "container_numbers": [],
+      "total_packages": 12,
+      "gross_weight_kg": "1580",
+      "freight_prepaid": true,
+      "bbox": {
+        "page": 1,
+        "xmin": 0.0537,
+        "ymin": 0.0789,
+        "xmax": 0.6172,
+        "ymax": 0.0922
+      }
+    }
+  },
+  "extracted_metadata": [
+    {
+      "filename": "bl_01.pdf",
+      "doc_type": "bill_of_lading",
+      "classification_confidence": 1.0,
+      "parser_used": "nemotron-3.5-parse",
+      "page_count": 1,
+      "data": {
+        "bl_number": "MSCU-TN-994821",
+        "port_of_loading": "GENOA, ITALY",
+        "port_of_discharge": "RADES, TUNISIA",
+        "container_numbers": [
+          "MSCU4829104"
+        ],
+        "total_packages": 12,
+        "gross_weight_kg": "1580",
+        "freight_prepaid": true,
+        "bbox": null
+      },
+      "evidence": {
+        "bl_number": {
+          "field_path": "bl_number",
+          "value": "MSCU-TN-994821",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.0789,
+            "xmax": 0.6172,
+            "ymax": 0.0922
+          },
+          "snippet": "B/L Number: MSCU-TN-994821 Date of Issue: 2026-11-20"
+        },
+        "port_of_loading": {
+          "field_path": "port_of_loading",
+          "value": "GENOA, ITALY",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.1305,
+            "xmax": 0.3418,
+            "ymax": 0.1437
+          },
+          "snippet": "Port of Loading: GENOA, ITALY"
+        },
+        "port_of_discharge": {
+          "field_path": "port_of_discharge",
+          "value": "RADES, TUNISIA",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.1477,
+            "xmax": 0.3594,
+            "ymax": 0.1602
+          },
+          "snippet": "Port of Discharge: RADES, TUNISIA"
+        },
+        "container_numbers[0]": {
+          "field_path": "container_numbers[0]",
+          "value": "MSCU4829104",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.182,
+            "xmax": 0.5449,
+            "ymax": 0.1938
+          },
+          "snippet": "Container No: MSCU4829104 Seal No: SL993821"
+        },
+        "total_packages": {
+          "field_path": "total_packages",
+          "value": "12",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.2328,
+            "xmax": 0.5439,
+            "ymax": 0.2461
+          },
+          "snippet": "Packages: 12 PACKAGES (10 CRATES + 2 PALLETS)"
+        },
+        "gross_weight_kg": {
+          "field_path": "gross_weight_kg",
+          "value": "1580",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.268,
+            "xmax": 0.3154,
+            "ymax": 0.2805
+          },
+          "snippet": "Gross Weight: 1580.0 KG"
+        }
+      }
+    },
+    {
+      "filename": "invoice_01.pdf",
+      "doc_type": "commercial_invoice",
+      "classification_confidence": 1.0,
+      "parser_used": "nemotron-3.5-parse",
+      "page_count": 1,
+      "data": {
+        "invoice_number": "INV-2026-0842",
+        "invoice_date": "2026-11-18",
+        "exporter_name": "MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY",
+        "importer_name": "STE TUNISIENNE INDUSTRIE SARL, ZI Ben Arous, TUNISIA",
+        "currency": "EUR",
+        "incoterm": "CIF",
+        "freight_cost": "850.00",
+        "insurance_cost": "150.00",
+        "declared_total": "15800.00",
+        "line_items": [
+          {
+            "line_number": 1,
+            "description": "Centrifugal Water Pumps",
+            "declared_hs_code": "8413.70.21",
+            "country_of_origin": "IT",
+            "quantity": "10",
+            "unit": "PCS",
+            "unit_price": "1250.00",
+            "line_total": "12500.00",
+            "bbox": null
+          },
+          {
+            "line_number": 2,
+            "description": "Industrial Brass Valves",
+            "declared_hs_code": "8481.80.99",
+            "country_of_origin": "IT",
+            "quantity": "20",
+            "unit": "PCS",
+            "unit_price": "85.00",
+            "line_total": "1700.00",
+            "bbox": null
+          }
+        ]
+      },
+      "evidence": {
+        "invoice_number": {
+          "field_path": "invoice_number",
+          "value": "INV-2026-0842",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0805,
+            "xmax": 0.2764,
+            "ymax": 0.0898
+          },
+          "snippet": "Invoice No: INV-2026-0842"
+        },
+        "invoice_date": {
+          "field_path": "invoice_date",
+          "value": "2026-11-18",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.3926,
+            "ymin": 0.0813,
+            "xmax": 0.5342,
+            "ymax": 0.0906
+          },
+          "snippet": "Date: 2026-11-18"
+        },
+        "exporter_name": {
+          "field_path": "exporter_name",
+          "value": "MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0977,
+            "xmax": 0.6221,
+            "ymax": 0.1086
+          },
+          "snippet": "Exporter: MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY"
+        },
+        "importer_name": {
+          "field_path": "importer_name",
+          "value": "STE TUNISIENNE INDUSTRIE SARL, ZI Ben Arous, TUNISIA",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.1148,
+            "xmax": 0.623,
+            "ymax": 0.1258
+          },
+          "snippet": "Importer: STE TUNISIENNE INDUSTRIE SARL, ZI Ben Arous, TUNISIA"
+        },
+        "currency": {
+          "field_path": "currency",
+          "value": "EUR",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.1492,
+            "xmax": 0.5605,
+            "ymax": 0.1602
+          },
+          "snippet": "Incoterms: CIF RADES (Incoterms 2020) Currency: EUR"
+        },
+        "incoterm": {
+          "field_path": "incoterm",
+          "value": "CIF",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.1492,
+            "xmax": 0.5605,
+            "ymax": 0.1602
+          },
+          "snippet": "Incoterms: CIF RADES (Incoterms 2020) Currency: EUR"
+        },
+        "freight_cost": {
+          "field_path": "freight_cost",
+          "value": "850.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0566,
+            "ymin": 0.3031,
+            "xmax": 0.2676,
+            "ymax": 0.3141
+          },
+          "snippet": "Freight: 850.00 EUR"
+        },
+        "insurance_cost": {
+          "field_path": "insurance_cost",
+          "value": "150.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0566,
+            "ymin": 0.3203,
+            "xmax": 0.2666,
+            "ymax": 0.3297
+          },
+          "snippet": "Insurance: 150.00 EUR"
+        },
+        "declared_total": {
+          "field_path": "declared_total",
+          "value": "15800.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0566,
+            "ymin": 0.3375,
+            "xmax": 0.2695,
+            "ymax": 0.3461
+          },
+          "snippet": "TOTAL CIF: 15800.00 EUR"
+        },
+        "line_items[0].description": {
+          "field_path": "line_items[0].description",
+          "value": "Centrifugal Water Pumps",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[0].declared_hs_code": {
+          "field_path": "line_items[0].declared_hs_code",
+          "value": "8413.70.21",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[0].country_of_origin": {
+          "field_path": "line_items[0].country_of_origin",
+          "value": "IT",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0977,
+            "xmax": 0.6221,
+            "ymax": 0.1086
+          },
+          "snippet": "Exporter: MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY"
+        },
+        "line_items[0].quantity": {
+          "field_path": "line_items[0].quantity",
+          "value": "10",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[0].unit_price": {
+          "field_path": "line_items[0].unit_price",
+          "value": "1250.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[0].line_total": {
+          "field_path": "line_items[0].line_total",
+          "value": "12500.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[1].description": {
+          "field_path": "line_items[1].description",
+          "value": "Industrial Brass Valves",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[1].declared_hs_code": {
+          "field_path": "line_items[1].declared_hs_code",
+          "value": "8481.80.99",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[1].country_of_origin": {
+          "field_path": "line_items[1].country_of_origin",
+          "value": "IT",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0977,
+            "xmax": 0.6221,
+            "ymax": 0.1086
+          },
+          "snippet": "Exporter: MECCANICA MILANO S.R.L., Via Torino 45, Milan, ITALY"
+        },
+        "line_items[1].quantity": {
+          "field_path": "line_items[1].quantity",
+          "value": "20",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0805,
+            "xmax": 0.2764,
+            "ymax": 0.0898
+          },
+          "snippet": "Invoice No: INV-2026-0842"
+        },
+        "line_items[1].unit_price": {
+          "field_path": "line_items[1].unit_price",
+          "value": "85.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        },
+        "line_items[1].line_total": {
+          "field_path": "line_items[1].line_total",
+          "value": "1700.00",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1992,
+            "xmax": 0.709,
+            "ymax": 0.2625
+          },
+          "snippet": "\\begin{tabular}{cccccc}\nLine & HS Code & Description & Qty & Unit EUR & Total EUR\\\\\n1 & 8413.70.21 & Centrifugal Water Pumps & 10 & 1250.00 & 12500.00\\\\\n2 & 8481.80.99 & Industrial Brass Valves & 20 & 85.00 & 1700.00\\\\\n\\end{tabular}"
+        }
+      }
+    },
+    {
+      "filename": "packing_list_01.pdf",
+      "doc_type": "packing_list",
+      "classification_confidence": 0.99,
+      "parser_used": "nemotron-3.5-parse",
+      "page_count": 1,
+      "data": {
+        "packing_list_number": "PL-2026-0842",
+        "invoice_reference": "INV-2026-0842",
+        "total_packages": 12,
+        "total_net_weight_kg": "1240",
+        "total_gross_weight_kg": "1420",
+        "bbox": null
+      },
+      "evidence": {
+        "packing_list_number": {
+          "field_path": "packing_list_number",
+          "value": "PL-2026-0842",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0797,
+            "xmax": 0.3125,
+            "ymax": 0.0922
+          },
+          "snippet": "**Packing List No:** PL-2026-0842"
+        },
+        "invoice_reference": {
+          "field_path": "invoice_reference",
+          "value": "INV-2026-0842",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0576,
+            "ymin": 0.0969,
+            "xmax": 0.3223,
+            "ymax": 0.1078
+          },
+          "snippet": "**Ref Invoice:** INV-2026-0842"
+        },
+        "total_packages": {
+          "field_path": "total_packages",
+          "value": "12",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0557,
+            "ymin": 0.1648,
+            "xmax": 0.6494,
+            "ymax": 0.2297
+          },
+          "snippet": "\\begin{tabular}{cccc}\nItem & Description & Packages & Net Wt (kg) & Gross Wt (kg)\\\\\n1 & Centrifugal Water Pumps & 10 Crates & 1100.0 & 1250.0\\\\\n2 & Industrial Brass Valves & 2 Pallets & 140.0 & 170.0\\\\\n\\end{tabular}"
+        },
+        "total_net_weight_kg": {
+          "field_path": "total_net_weight_kg",
+          "value": "1240",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0537,
+            "ymin": 0.268,
+            "xmax": 0.3135,
+            "ymax": 0.2805
+          },
+          "snippet": "Total Net Weight: 1240.0 kg"
+        },
+        "total_gross_weight_kg": {
+          "field_path": "total_gross_weight_kg",
+          "value": "1420",
+          "bbox": {
+            "page": 1,
+            "xmin": 0.0547,
+            "ymin": 0.2852,
+            "xmax": 0.3145,
+            "ymax": 0.2977
+          },
+          "snippet": "Total Gross Weight: 1420.0 kg"
+        }
+      }
+    }
+  ],
+  "hs_classifications": [
+    {
+      "line_number": 1,
+      "item_description": "Centrifugal Water Pumps",
+      "declared_hs_code": "8413.70.21",
+      "recommended_ngp_code": "8413702100",
+      "recommended_description_fr": "Pompes centrifuges submersibles monocellulaires pour liquides",
+      "confidence": 0.95,
+      "matches_declared_hs6": true,
+      "duty_rate_dd": "15.0",
+      "vat_rate_tva": "19.0",
+      "fodec_rate": "1.0",
+      "required_controls": [
+        "Controle Technique (Ministere du Commerce)"
+      ],
+      "reasoning": "The item description 'Centrifugal Water Pumps' matches NGP 8413702100 (submersible single-stage centrifugal pumps for liquids), which corresponds to HS6 841370. The declared HS code 8413.70.21 aligns with this NGP. Other candidates are excluded: 8413810000 is for non-centrifugal pumps, 8421210000 is for water filtration/purification apparatus, and 8501522000/8501510000 are electric motors, not pumps.",
+      "top_candidates": [
+        {
+          "entry": {
+            "ngp_code": "8413702100",
+            "hs6_code": "841370",
+            "chapter": "84",
+            "description_fr": "Pompes centrifuges submersibles monocellulaires pour liquides",
+            "description_en": "Submersible single-stage centrifugal pumps for liquids",
+            "duty_rate_dd": "15.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique (Ministere du Commerce)"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Industrial and agricultural submersible centrifugal water pumps."
+          },
+          "bm25_score": 11.536910855079041,
+          "vector_score": 0.5805254509752158,
+          "rrf_score": 0.03252247488101534,
+          "rerank_score": -2.699554443359375
+        },
+        {
+          "entry": {
+            "ngp_code": "8413810000",
+            "hs6_code": "841381",
+            "chapter": "84",
+            "description_fr": "Autres pompes pour liquides (non centrifuges, volumétriques ou hydrauliques)",
+            "description_en": "Other liquid pumps, non-centrifugal hydraulic or dosing pumps",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Excludes centrifugal pumps under 8413.70."
+          },
+          "bm25_score": 13.069498548947138,
+          "vector_score": 0.5139184049890463,
+          "rrf_score": 0.03252247488101534,
+          "rerank_score": -3.060293674468994
+        },
+        {
+          "entry": {
+            "ngp_code": "8421210000",
+            "hs6_code": "842121",
+            "chapter": "84",
+            "description_fr": "Appareils pour la filtration ou l'épuration des eaux",
+            "description_en": "Machinery and apparatus for filtering or purifying water (reverse osmosis, industrial filters)",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Industrial water filtration skids and reverse osmosis purification units."
+          },
+          "bm25_score": 2.9698237137822168,
+          "vector_score": 0.305627650340542,
+          "rrf_score": 0.031746031746031744,
+          "rerank_score": -3.5210962295532227
+        },
+        {
+          "entry": {
+            "ngp_code": "8501522000",
+            "hs6_code": "850152",
+            "chapter": "85",
+            "description_fr": "Moteurs à courant alternatif polyphasés d'une puissance excédant 750 W mais n'excédant pas 75 kW (1 kW à 7,5 kW)",
+            "description_en": "Multi-phase AC electric motors of an output exceeding 750 W but not exceeding 75 kW (industrial induction motors)",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique (Ministere du Commerce)"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)",
+              "GAFTA (0% DD)"
+            ],
+            "notes": "Standard industrial three-phase induction motors, e.g. 5.5 kW, 15 kW, IE3."
+          },
+          "bm25_score": 0.0,
+          "vector_score": 0.21239089450390986,
+          "rrf_score": 0.030536130536130537,
+          "rerank_score": -3.6133930683135986
+        },
+        {
+          "entry": {
+            "ngp_code": "8501510000",
+            "hs6_code": "850151",
+            "chapter": "85",
+            "description_fr": "Moteurs à courant alternatif polyphasés d'une puissance n'excédant pas 750 W",
+            "description_en": "Multi-phase AC electric motors of an output not exceeding 750 W",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique (Ministere du Commerce)"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)",
+              "GAFTA (0% DD)"
+            ],
+            "notes": "Low-power three-phase AC motors <= 0.75 kW."
+          },
+          "bm25_score": 0.0,
+          "vector_score": 0.199312199354643,
+          "rrf_score": 0.030090497737556562,
+          "rerank_score": -3.6888644695281982
+        }
+      ]
+    },
+    {
+      "line_number": 2,
+      "item_description": "Industrial Brass Valves",
+      "declared_hs_code": "8481.80.99",
+      "recommended_ngp_code": "8481808100",
+      "recommended_description_fr": "Robinets à boisseau sphérique et vannes industrielles pour tuyauteries",
+      "confidence": 0.95,
+      "matches_declared_hs6": true,
+      "duty_rate_dd": "15.0",
+      "vat_rate_tva": "19.0",
+      "fodec_rate": "1.0",
+      "required_controls": [],
+      "reasoning": "The item description 'Industrial Brass Valves' matches NGP 8481808100, which covers ball valves and industrial shut-off valves for pipes, including brass industrial valves. The declared HS code 8481.80.99 falls under HS6 848180, consistent with this selection.",
+      "top_candidates": [
+        {
+          "entry": {
+            "ngp_code": "8481808100",
+            "hs6_code": "848180",
+            "chapter": "84",
+            "description_fr": "Robinets à boisseau sphérique et vannes industrielles pour tuyauteries",
+            "description_en": "Ball valves and industrial shut-off valves for pipes, boiler shells, tanks",
+            "duty_rate_dd": "15.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Stainless steel or brass industrial ball and gate valves."
+          },
+          "bm25_score": 12.526436963209761,
+          "vector_score": 0.5149205858366747,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": -2.8493270874023438
+        },
+        {
+          "entry": {
+            "ngp_code": "8421210000",
+            "hs6_code": "842121",
+            "chapter": "84",
+            "description_fr": "Appareils pour la filtration ou l'épuration des eaux",
+            "description_en": "Machinery and apparatus for filtering or purifying water (reverse osmosis, industrial filters)",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Industrial water filtration skids and reverse osmosis purification units."
+          },
+          "bm25_score": 1.5373675420482709,
+          "vector_score": 0.2674871858409545,
+          "rrf_score": 0.031754032258064516,
+          "rerank_score": -3.7385921478271484
+        },
+        {
+          "entry": {
+            "ngp_code": "8413702100",
+            "hs6_code": "841370",
+            "chapter": "84",
+            "description_fr": "Pompes centrifuges submersibles monocellulaires pour liquides",
+            "description_en": "Submersible single-stage centrifugal pumps for liquids",
+            "duty_rate_dd": "15.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique (Ministere du Commerce)"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Industrial and agricultural submersible centrifugal water pumps."
+          },
+          "bm25_score": 1.16131011816832,
+          "vector_score": 0.23324785391286304,
+          "rrf_score": 0.030303030303030304,
+          "rerank_score": -3.7986762523651123
+        },
+        {
+          "entry": {
+            "ngp_code": "8413810000",
+            "hs6_code": "841381",
+            "chapter": "84",
+            "description_fr": "Autres pompes pour liquides (non centrifuges, volumétriques ou hydrauliques)",
+            "description_en": "Other liquid pumps, non-centrifugal hydraulic or dosing pumps",
+            "duty_rate_dd": "0.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Excludes centrifugal pumps under 8413.70."
+          },
+          "bm25_score": 0.0,
+          "vector_score": 0.23424634724725235,
+          "rrf_score": 0.029877369007803793,
+          "rerank_score": -3.8101847171783447
+        },
+        {
+          "entry": {
+            "ngp_code": "8544499100",
+            "hs6_code": "854449",
+            "chapter": "85",
+            "description_fr": "Conducteurs électriques en cuivre pour une tension n'excédant pas 1000 V, non munis de pièces de connexion",
+            "description_en": "Insulated copper electric conductors for voltage not exceeding 1000 V, not fitted with connectors",
+            "duty_rate_dd": "20.0",
+            "vat_rate_tva": "19.0",
+            "fodec_rate": "1.0",
+            "special_controls": [
+              "Controle Technique (INNORPI / NT Normes)"
+            ],
+            "preferential_regimes": [
+              "EU-TN EUR.1 (0% DD)"
+            ],
+            "notes": "Industrial copper power cables on drums without plugs."
+          },
+          "bm25_score": 0.9855094190637428,
+          "vector_score": 0.23905301456515327,
+          "rrf_score": 0.03055037313432836,
+          "rerank_score": -3.81984543800354
+        }
+      ]
+    }
+  ],
+  "audit_report": {
+    "passed": false,
+    "findings": [
+      {
+        "rule_id": "R02_INVOICE_TOTAL",
+        "severity": "CRITICAL",
+        "field_path": "invoice.declared_total",
+        "message": "Declared invoice total (15800.00) matches neither line sum (14200.00) nor line sum + freight/insurance (15200.00).",
+        "expected_value": "15200.00",
+        "actual_value": "15800.00",
+        "reextractable": true,
+        "bbox": {
+          "page": 1,
+          "xmin": 0.0566,
+          "ymin": 0.3375,
+          "xmax": 0.2695,
+          "ymax": 0.3461
+        }
+      },
+      {
+        "rule_id": "R04_WEIGHT_PL_VS_BL",
+        "severity": "CRITICAL",
+        "field_path": "bill_of_lading.gross_weight_kg",
+        "message": "Gross weight discrepancy of 10.13% between Packing List (1420 kg) and B/L (1580 kg).",
+        "expected_value": "1420",
+        "actual_value": "1580",
+        "reextractable": true,
+        "bbox": {
+          "page": 1,
+          "xmin": 0.0537,
+          "ymin": 0.0789,
+          "xmax": 0.6172,
+          "ymax": 0.0922
+        }
+      }
+    ],
+    "tax_estimates": [
+      {
+        "hs_code": "8413702100",
+        "cif_value_tnd": "41875.000",
+        "dd_rate": "0.1500",
+        "dd_amount_tnd": "6281.250",
+        "fodec_rate": "0.01",
+        "fodec_amount_tnd": "418.750",
+        "tva_rate": "0.1900",
+        "tva_amount_tnd": "9229.250",
+        "rpd_amount_tnd": "477.878",
+        "total_duties_tnd": "16407.128"
+      },
+      {
+        "hs_code": "8481808100",
+        "cif_value_tnd": "5695.000",
+        "dd_rate": "0.1500",
+        "dd_amount_tnd": "854.250",
+        "fodec_rate": "0.01",
+        "fodec_amount_tnd": "56.950",
+        "tva_rate": "0.1900",
+        "tva_amount_tnd": "1255.178",
+        "rpd_amount_tnd": "64.991",
+        "total_duties_tnd": "2231.369"
+      }
+    ],
+    "total_estimated_duties_tnd": "18638.497"
+  },
+  "evidence_crops": [
+    {
+      "rule_id": "R02_INVOICE_TOTAL",
+      "field_path": "invoice.declared_total",
+      "bbox": {
+        "page": 1,
+        "xmin": 0.0566,
+        "ymin": 0.3375,
+        "xmax": 0.2695,
+        "ymax": 0.3461
+      },
+      "image_base64": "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"
+    },
+    {
+      "rule_id": "R04_WEIGHT_PL_VS_BL",
+      "field_path": "bill_of_lading.gross_weight_kg",
+      "bbox": {
+        "page": 1,
+        "xmin": 0.0537,
+        "ymin": 0.0789,
+        "xmax": 0.6172,
+        "ymax": 0.0922
+      },
+      "image_base64": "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5GSFQtHb22tra4tcLxwS4UDNaDTy+fyKioq//OUvFRUVr7766qRJkzAwKMHwSeK7UCzg4oaXlQJcfuMaq/icSCRCgHRFRcX+/fuPHj2akpKCqiPXr1+3trZ+9tln582bZzQaDx06dPfuXagsZHjA/isoKMDZLRlJQUFBmZmZSUlJixcvZmotdBxA7eD6h9D7+fmdOHHihx9+mD17trOzc2lp6f79+6VSKZQDcHkIMFgaP97jSmaxvb298B6AVYIHymSyixcvRkREpKenT5w4saCgYNasWRcuXHj88cetra17e3svXboUEhIy+h7MmTNnypQp169fR7w94uELCwth/h44cODw4cMODg7QHkJCQlxcXDw8PF544QWUHiEgqwxpq1lZWbGxsampqfez4ClAlUrzXrx48cMPP3RxcXn99deDgoKYNwcHB/v6+sKTJxaLFQrFzp07e3t7UQJVrVZnZWV9+umnAoFg27ZtZs96eXkFBQWdPHlywoQJQ4cO1Wg0ly5d6ujoiIqKevBqQ1QTtovFYj6fL5VKQQLYPpodYlPs7e3xC9LfQQtmqWHUGD0/P/+//uu/ysrK3nvvvdGjRzM/7erqGh4eXlVVpVAo8GnEHi1evBhIToziocTEwwl4Kt1FeIkU/rt37z7//PN2dnYdHR23b9/WaDRPPPEELOyOjo4zZ874+PgMHz6cQgyYxpBUKj1x4gRClvDOhISE2bNnw+jpPxOoF7CeyUyfOXPmvn37UAkEOBcREdHR0bFx48abN28WFxeXlpaS8x8n8Tg+QICbUChEzDBkv0ajqa+vf+utt/bs2dPX15eVlaXVahctWgSlcuHChadPn169evXw4cOdnJwQDzly5Mj09HQHBwe4+yAGyHVpVl6xoqJi9erVLS0tfD7/ueeeo1Och9qLPyrAvkHNFnAxlUoFukIoKWI2T5w48fXXX8fGxtrb25tMpoaGhtzc3MjIyAkTJmi12qioqMWLF7/99tsvv/zynj173Nzcurq6Kisr586dGxsbO+oefPHFFyUlJYGBgR0dHWfPnk1ISBg9ejSsrgEHxnRW4x6cmJJBD5YHrwOLxbK1tZ08efLx48dra2sDAwPJJ9//zRQttX//fmSvNTc3Z2VleXt7P/3006GhofDoHjly5OTJkxqNpqmp6datW+7u7m+//XZgYCCPxzM7MDp58mRJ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"
+    }
+  ],
+  "reextraction_attempts": 2,
+  "execution_trace": [
+    "ingest_and_extract: parsed 3 document(s)",
+    "classify_tariffs: classified 2 invoice line(s)",
+    "deterministic_audit (pass #1): passed=False, findings=2",
+    "targeted_reextract (attempt 1): re-verified invoice.declared_total",
+    "targeted_reextract (attempt 1): re-verified bill_of_lading.gross_weight_kg",
+    "deterministic_audit (pass #2): passed=False, findings=2",
+    "targeted_reextract (attempt 2): re-verified invoice.declared_total",
+    "targeted_reextract (attempt 2): re-verified bill_of_lading.gross_weight_kg",
+    "deterministic_audit (pass #3): passed=False, findings=2",
+    "finalize_review: status=BLOCKED_CRITICAL_ERRORS (human sign-off required)"
+  ],
+  "requires_human_verification": true
+}
