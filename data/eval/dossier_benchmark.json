@@ -1,0 +1,18 @@
+[
+    {
+        "case_id": "DEMO-DOSSIER-2026-0842",
+        "description": "Port of Rades industrial import with planted invoice total mismatch (R02) and PL/BL weight variance (R04).",
+        "expected_status": "BLOCKED_CRITICAL_ERRORS",
+        "expected_rule_ids": [
+            "R02_INVOICE_TOTAL",
+            "R04_WEIGHT_PL_VS_BL"
+        ],
+        "expected_ngp_by_line": {
+            "1": "8413702100",
+            "2": "8481808100"
+        },
+        "expected_total_duties_tnd": "18638.497",
+        "tax_tolerance_tnd": "5.000",
+        "max_reextraction_attempts": 2
+    }
+]
