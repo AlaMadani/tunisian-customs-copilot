@@ -5,9 +5,9 @@ import os
 
 import uvicorn
 
-from customs_copilot.ui.gradio_app import web_app
+from customs_copilot.ui.gradio_app import create_web_app
 
-app = web_app
+app = create_web_app()
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", "7860"))

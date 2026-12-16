@@ -383,6 +383,3 @@ def create_web_app() -> FastAPI:
     api_app = create_app()
     demo = build_gradio_blocks(api_app)
     return cast(FastAPI, gr.mount_gradio_app(api_app, demo, path="/"))
-
-
-web_app = create_web_app()

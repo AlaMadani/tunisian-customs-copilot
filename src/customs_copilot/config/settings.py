@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     active_provider: Literal["nvidia_nim", "gemini"] = "nvidia_nim"
 
     # NVIDIA NIM (OpenAI-compatible endpoint)
-    nvidia_api_key: SecretStr
+    nvidia_api_key: SecretStr = Field(default=SecretStr(""))
     nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
     nvidia_parse_url: str = (
         "https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-parse/parse"
@@ -45,7 +45,6 @@ class Settings(BaseSettings):
 
     tariff_data_path: Path = Path("data/tariff/tunisian_ngp_sample.json")
     tariff_cache_dir: Path = Path(".cache/tariff")
-
 
     # FastAPI & Demo Protection
     api_rate_limit_requests: int = Field(default=10, ge=1, le=1000)
