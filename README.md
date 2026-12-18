@@ -73,44 +73,19 @@ This platform is engineered strictly as a **Human-in-the-Loop Pre-Audit & Drafti
 
 ## 3. System Architecture
 
-```text
-  Shipment PDFs (Invoice, Packing List, Bill of Lading)
-                             │
-                             ▼
-            [ FastAPI Upload Validation & IP Rate Limiter ]
-                             │
-                             ▼
-            [ PDF Renderer (PyMuPDF) -> Page PNGs ]
-                             │
-                             ▼
-      [ NVIDIA Nemotron 3.5 Parse ] ──(fallback)──▶ [ Nemotron 3.5 Super VL 120B ]
-       (Layout Blocks + Tables + [0..1] BBoxes)
-                             │
-                             ▼
-      [ Document Classifier + Strict Pydantic v2 Extractor ]
-       (ModelProvider Protocol: NVIDIA NIM w/ Semaphore & Failover)
-                             │
-                             ▼
-      [ Grounded Hybrid NGP Tariff RAG ]
-       • BM25 + Nemotron Embed 1B (cached) + Nemotron Rerank 8B
-       • 10-Digit NGP Recommendation & HS-6 Mismatch Detection
-                             │
-                             ▼
-      [ 100% Deterministic Audit & Tax Engine ] ◀──────────────┐
-       • R01–R09 Cross-Document Reconciliation Rules           │
-       • Exact Decimal Tax Cascade (CIF -> DD/FODEC/TVA/RPD)   │
-                             │                                 │
-          ┌──────────────────┴──────────────────┐              │
-          │ reextractable=True & retries < max  │              │
-          ▼                                     │              │
-   [ Targeted BBox Crop & Visual Re-Verify ] ───┘              │
-                                                │              │
-          ┌─────────────────────────────────────┘              │
-          │ Passed or Max Retries Reached                      │
-          ▼                                                    │
-   [ Unified FastAPI + Mounted Gradio Workspace (Port 7860) ]  │
-    • Cropped PNG Evidence Gallery + 4-Tab Audit Inspector
-    • Mandatory Declarant Sign-Off API (409 Guardrail on Blocked Dossiers)
+```mermaid
+flowchart TD
+    PDF["Shipment PDFs<br/>(Invoice, Packing List, Bill of Lading)"] --> API["FastAPI Upload Validation and IP Rate Limiter"]
+    API --> RENDER["PDF Renderer (PyMuPDF)<br/>Page PNGs"]
+    RENDER --> PARSE["NVIDIA Nemotron 3.5 Parse<br/>(Layout Blocks, Tables, 0-1 BBoxes)"]
+    PARSE -.->|Fallback| VL["Nemotron 3.5 Super VL 120B<br/>(Vision OCR)"]
+    PARSE --> EXT["Document Classifier + Strict Pydantic v2 Extractor<br/>(ModelProvider Protocol: NIM Semaphore and Failover)"]
+    VL --> EXT
+    EXT --> RAG["Grounded Hybrid NGP Tariff RAG<br/>(BM25 + Nemotron Embed 1B + Rerank 8B)<br/>10-Digit NGP and HS-6 Mismatch Detection"]
+    RAG --> AUDIT["100% Deterministic Audit and Tax Engine<br/>(R01-R09 Rules + Exact Decimal Cascade: DD/FODEC/TVA/RPD)"]
+    AUDIT -->|"reextractable=True, retries left"| CROP["Targeted BBox Crop and Visual Re-Verify"]
+    CROP --> AUDIT
+    AUDIT -->|"Passed or max retries reached"| UI["Unified FastAPI + Mounted Gradio Workspace (Port 7860)<br/>Cropped PNG Evidence Gallery + 4-Tab Audit Inspector<br/>Mandatory Declarant Sign-Off API (409 Guardrail)"]
 ```
 
 ### Swappable Provider Layer (`ModelProvider` Protocol)
