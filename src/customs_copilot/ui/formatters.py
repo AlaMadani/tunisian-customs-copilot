@@ -9,23 +9,231 @@ from typing import Any
 
 from PIL import Image
 
-_STATUS_STYLES: dict[str, tuple[str, str, str]] = {
+# Semantic banner metadata: status -> (css_modifier, indicator_dot_label, display_title)
+_STATUS_META: dict[str, tuple[str, str, str]] = {
     "READY_FOR_DECLARANT_SIGN_OFF": (
-        "#14532d",
-        "#dcfce7",
+        "ready",
+        "PASS",
         "READY FOR DECLARANT SIGN-OFF",
     ),
     "NEEDS_HUMAN_REVIEW": (
-        "#78350f",
-        "#fef3c7",
+        "review",
+        "REVIEW",
         "NEEDS HUMAN REVIEW",
     ),
     "BLOCKED_CRITICAL_ERRORS": (
-        "#7f1d1d",
-        "#fee2e2",
+        "blocked",
+        "BLOCKED",
         "BLOCKED — CRITICAL DISCREPANCIES",
     ),
 }
+
+# Shared Light & Dark mode CSS injected once by gradio_app.py.
+# Scoped explicitly to `.cc-banner` and `.dark` so Gradio's `.prose` / dark-mode
+# text rules never override banner foreground colors.
+WORKSPACE_CSS = """
+.cc-banner {
+    --cc-bg: #f8fafc;
+    --cc-border: #64748b;
+    --cc-outline: #e2e8f0;
+    --cc-title: #0f172a;
+    --cc-text: #334155;
+    --cc-muted: #475569;
+    --cc-chip-bg: rgba(15, 23, 42, 0.04);
+    --cc-chip-border: rgba(15, 23, 42, 0.12);
+    --cc-pill-bg: #e2e8f0;
+    --cc-pill-text: #0f172a;
+
+    background: var(--cc-bg) !important;
+    border: 1px solid var(--cc-outline) !important;
+    border-left: 6px solid var(--cc-border) !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    margin: 6px 0 10px 0 !important;
+    color: var(--cc-text) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.cc-banner * {
+    color: inherit !important;
+}
+
+.cc-banner--ready {
+    --cc-bg: #ecfdf5;
+    --cc-border: #16a34a;
+    --cc-outline: #bbf7d0;
+    --cc-title: #14532d;
+    --cc-text: #166534;
+    --cc-muted: #15803d;
+    --cc-chip-bg: rgba(22, 163, 74, 0.08);
+    --cc-chip-border: rgba(22, 163, 74, 0.24);
+    --cc-pill-bg: #16a34a;
+    --cc-pill-text: #ffffff;
+}
+
+.cc-banner--review {
+    --cc-bg: #fffbeb;
+    --cc-border: #d97706;
+    --cc-outline: #fde68a;
+    --cc-title: #78350f;
+    --cc-text: #92400e;
+    --cc-muted: #b45309;
+    --cc-chip-bg: rgba(217, 119, 6, 0.08);
+    --cc-chip-border: rgba(217, 119, 6, 0.26);
+    --cc-pill-bg: #d97706;
+    --cc-pill-text: #ffffff;
+}
+
+.cc-banner--blocked,
+.cc-banner--error {
+    --cc-bg: #fef2f2;
+    --cc-border: #dc2626;
+    --cc-outline: #fecaca;
+    --cc-title: #7f1d1d;
+    --cc-text: #991b1b;
+    --cc-muted: #b91c1c;
+    --cc-chip-bg: rgba(220, 38, 38, 0.07);
+    --cc-chip-border: rgba(220, 38, 38, 0.22);
+    --cc-pill-bg: #dc2626;
+    --cc-pill-text: #ffffff;
+}
+
+/* Gradio Dark Mode overrides (body.dark / .dark) */
+.dark .cc-banner {
+    --cc-bg: #111827;
+    --cc-border: #64748b;
+    --cc-outline: #334155;
+    --cc-title: #f8fafc;
+    --cc-text: #e2e8f0;
+    --cc-muted: #94a3b8;
+    --cc-chip-bg: rgba(148, 163, 184, 0.12);
+    --cc-chip-border: rgba(148, 163, 184, 0.24);
+    --cc-pill-bg: #334155;
+    --cc-pill-text: #f8fafc;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.dark .cc-banner--ready {
+    --cc-bg: #072617;
+    --cc-border: #22c55e;
+    --cc-outline: #14532d;
+    --cc-title: #dcfce7;
+    --cc-text: #bbf7d0;
+    --cc-muted: #86efac;
+    --cc-chip-bg: rgba(34, 197, 94, 0.14);
+    --cc-chip-border: rgba(34, 197, 94, 0.30);
+    --cc-pill-bg: #16a34a;
+    --cc-pill-text: #ffffff;
+}
+
+.dark .cc-banner--review {
+    --cc-bg: #291c07;
+    --cc-border: #f59e0b;
+    --cc-outline: #78350f;
+    --cc-title: #fef3c7;
+    --cc-text: #fde68a;
+    --cc-muted: #fcd34d;
+    --cc-chip-bg: rgba(245, 158, 11, 0.14);
+    --cc-chip-border: rgba(245, 158, 11, 0.30);
+    --cc-pill-bg: #d97706;
+    --cc-pill-text: #ffffff;
+}
+
+.dark .cc-banner--blocked,
+.dark .cc-banner--error {
+    --cc-bg: #2a0f14;
+    --cc-border: #ef4444;
+    --cc-outline: #7f1d1d;
+    --cc-title: #fee2e2;
+    --cc-text: #fecaca;
+    --cc-muted: #fca5a5;
+    --cc-chip-bg: rgba(239, 68, 68, 0.15);
+    --cc-chip-border: rgba(239, 68, 68, 0.32);
+    --cc-pill-bg: #dc2626;
+    --cc-pill-text: #ffffff;
+}
+
+.cc-banner__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cc-banner__title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cc-banner__pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--cc-pill-bg) !important;
+    color: var(--cc-pill-text) !important;
+}
+
+.cc-banner__title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--cc-title) !important;
+}
+
+.cc-banner__source {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--cc-chip-bg) !important;
+    border: 1px solid var(--cc-chip-border) !important;
+    color: var(--cc-muted) !important;
+}
+
+.cc-banner__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.cc-banner__metric {
+    background: var(--cc-chip-bg) !important;
+    border: 1px solid var(--cc-chip-border) !important;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cc-banner__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cc-muted) !important;
+}
+
+.cc-banner__value {
+    font-size: 0.96rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--cc-title) !important;
+}
+
+.cc-banner__message {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--cc-text) !important;
+}
+"""
 
 
 @dataclass(frozen=True)
@@ -39,6 +247,32 @@ class FormattedDossierView:
     evidence_gallery: list[tuple[Image.Image, str]]
     trace_markdown: str
     raw_payload: dict[str, Any]
+
+
+def build_empty_banner_html() -> str:
+    """Render the initial neutral workspace prompt banner (light & dark mode safe)."""
+    return (
+        '<div class="cc-banner cc-banner--neutral">'
+        '<div class="cc-banner__message">'
+        "Load the pre-audited demo dossier for an instant walkthrough, or upload your own "
+        "Commercial Invoice, Packing List, and Bill of Lading PDFs."
+        "</div></div>"
+    )
+
+
+def build_error_banner_html(message: str) -> str:
+    """Render an escaped error alert banner (light & dark mode safe)."""
+    safe_msg = html.escape(message)
+    return (
+        '<div class="cc-banner cc-banner--error">'
+        '<div class="cc-banner__header">'
+        '<div class="cc-banner__title-group">'
+        '<span class="cc-banner__pill">ERROR</span>'
+        '<span class="cc-banner__title">Request Could Not Be Completed</span>'
+        "</div></div>"
+        f'<div class="cc-banner__message" style="margin-top:8px;">{safe_msg}</div>'
+        "</div>"
+    )
 
 
 def _pick(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
@@ -331,7 +565,11 @@ def _build_evidence_gallery(result: dict[str, Any]) -> list[tuple[Image.Image, s
         field_path = str(_pick(crop, "field_path", default="document"))
         doc_type = str(_pick(crop, "doc_type", default=""))
         bbox = crop.get("bbox")
-        page = bbox.get("page", 1) if isinstance(bbox, dict) else _pick(crop, "page", default=1)
+        page = (
+            bbox.get("page", 1)
+            if isinstance(bbox, dict)
+            else _pick(crop, "page", default=1)
+        )
         location = f"{doc_type} p.{page}".strip() if doc_type else f"p.{page}"
         caption = f"{rule_id} | {field_path} ({location})"
         gallery.append((img, caption))
@@ -348,6 +586,15 @@ def _build_trace_markdown(result: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _metric_card(label: str, value: str) -> str:
+    return (
+        '<div class="cc-banner__metric">'
+        f'<span class="cc-banner__label">{html.escape(label)}</span>'
+        f'<span class="cc-banner__value">{html.escape(value)}</span>'
+        "</div>"
+    )
+
+
 def _build_banner_html(
     *,
     dossier_id: str,
@@ -359,23 +606,33 @@ def _build_banner_html(
     warning_count: int,
     total_duties_str: str,
 ) -> str:
-    fg, bg, label = _STATUS_STYLES.get(status, ("#1f2937", "#f3f4f6", status))
+    modifier, pill, label = _STATUS_META.get(status, ("neutral", "STATUS", status))
     source_tag = "Cached Demo" if cached else "Live NVIDIA NIM"
-    safe_id = html.escape(dossier_id)
     safe_label = html.escape(label)
-    safe_duties = html.escape(total_duties_str)
+    safe_pill = html.escape(pill)
+    safe_source = html.escape(f"{source_tag} ({elapsed_ms} ms)")
+
+    metrics_html = "".join(
+        [
+            _metric_card("Dossier", dossier_id),
+            _metric_card("Critical", str(critical_count)),
+            _metric_card("Warnings", str(warning_count)),
+            _metric_card("Self-Correction Retries", str(retries)),
+            _metric_card("Est. Duties & Taxes", total_duties_str),
+        ]
+    )
+
     return (
-        f'<div style="border-left:6px solid {fg};background:{bg};color:{fg};'
-        f'padding:14px 18px;border-radius:8px;margin-bottom:8px;">'
-        f'<div style="font-size:1.1rem;font-weight:700;">{safe_label}</div>'
-        f'<div style="margin-top:6px;font-size:0.92rem;display:flex;flex-wrap:wrap;gap:16px;">'
-        f"<span><strong>Dossier:</strong> {safe_id}</span>"
-        f"<span><strong>Source:</strong> {source_tag} ({elapsed_ms} ms)</span>"
-        f"<span><strong>Critical:</strong> {critical_count}</span>"
-        f"<span><strong>Warnings:</strong> {warning_count}</span>"
-        f"<span><strong>Self-Correction Retries:</strong> {retries}</span>"
-        f"<span><strong>Est. Duties &amp; Taxes:</strong> {safe_duties}</span>"
-        f"</div></div>"
+        f'<div class="cc-banner cc-banner--{modifier}">'
+        '<div class="cc-banner__header">'
+        '<div class="cc-banner__title-group">'
+        f'<span class="cc-banner__pill">{safe_pill}</span>'
+        f'<span class="cc-banner__title">{safe_label}</span>'
+        "</div>"
+        f'<span class="cc-banner__source">{safe_source}</span>'
+        "</div>"
+        f'<div class="cc-banner__metrics">{metrics_html}</div>'
+        "</div>"
     )
 
 

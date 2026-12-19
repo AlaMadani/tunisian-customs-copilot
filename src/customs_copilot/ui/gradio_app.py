@@ -1,6 +1,7 @@
 # src/customs_copilot/ui/gradio_app.py
 from __future__ import annotations
 
+import inspect
 from pathlib import Path
 from typing import Any, cast
 
@@ -10,7 +11,13 @@ from fastapi import FastAPI
 from PIL import Image
 
 from customs_copilot.api.app import create_app
-from customs_copilot.ui.formatters import format_dossier_view, format_signoff_receipt
+from customs_copilot.ui.formatters import (
+    WORKSPACE_CSS,
+    build_empty_banner_html,
+    build_error_banner_html,
+    format_dossier_view,
+    format_signoff_receipt,
+)
 
 _FINDINGS_HEADERS = ["Severity", "Rule", "Field Path", "Finding", "Re-extractable"]
 _TARIFF_HEADERS = [
@@ -34,13 +41,21 @@ _TAX_HEADERS = [
     "Total Tax (TND)",
 ]
 
-_EMPTY_BANNER = (
-    '<div style="padding:14px 18px;border-radius:8px;background:#f8fafc;'
-    'border:1px solid #cbd5e1;color:#334155;">'
-    "Load the pre-audited demo dossier for an instant walkthrough, or upload your own "
-    "Commercial Invoice, Packing List, and Bill of Lading PDFs."
-    "</div>"
+# Gradio 6 moved `theme` and `css` from `gr.Blocks(...)` to `launch()` / `mount_gradio_app()`.
+# Inspecting the installed signature keeps this file warning-free on both Gradio 5.x and 6.x.
+_MOUNT_ACCEPTS_APP_STYLING = (
+    "css" in inspect.signature(gr.mount_gradio_app).parameters
+    and "theme" in inspect.signature(gr.mount_gradio_app).parameters
 )
+
+
+def _build_workspace_theme() -> gr.Theme:
+    """Create a balanced light/dark theme tailored for dense customs audit tables."""
+    return gr.themes.Soft(
+        primary_hue=gr.themes.colors.blue,
+        secondary_hue=gr.themes.colors.slate,
+        neutral_hue=gr.themes.colors.slate,
+    )
 
 
 def _client_ip_headers(request: gr.Request | None) -> dict[str, str]:
@@ -52,13 +67,6 @@ def _client_ip_headers(request: gr.Request | None) -> dict[str, str]:
     if request.client and request.client.host:
         return {"X-Forwarded-For": request.client.host}
     return {}
-
-
-def _error_banner(message: str) -> str:
-    return (
-        '<div style="border-left:6px solid #991b1b;background:#fef2f2;color:#991b1b;'
-        f'padding:14px 18px;border-radius:8px;"><strong>Error:</strong> {message}</div>'
-    )
 
 
 def _extract_error_detail(resp: httpx.Response) -> str:
@@ -100,7 +108,7 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
         if resp.status_code != 200:
             return (
                 "",
-                _error_banner(_extract_error_detail(resp)),
+                build_error_banner_html(_extract_error_detail(resp)),
                 [],
                 [],
                 [],
@@ -142,7 +150,7 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
         if not uploaded_files:
             return (
                 "",
-                _error_banner(
+                build_error_banner_html(
                     "Upload at least one PDF document before running a live audit."
                 ),
                 [],
@@ -182,7 +190,7 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
         if resp.status_code != 200:
             return (
                 "",
-                _error_banner(_extract_error_detail(resp)),
+                build_error_banner_html(_extract_error_detail(resp)),
                 [],
                 [],
                 [],
@@ -238,7 +246,14 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
 
         return format_signoff_receipt(resp.json())
 
-    with gr.Blocks(title="Tunisian Customs Clearance Pre-Audit Copilot") as demo:
+    blocks_kwargs: dict[str, Any] = {
+        "title": "Tunisian Customs Clearance Pre-Audit Copilot",
+    }
+    if not _MOUNT_ACCEPTS_APP_STYLING:
+        blocks_kwargs["theme"] = _build_workspace_theme()
+        blocks_kwargs["css"] = WORKSPACE_CSS
+
+    with gr.Blocks(**blocks_kwargs) as demo:
         active_dossier_state = gr.State(value="")
 
         gr.Markdown(
@@ -279,7 +294,7 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
                     )
                 run_audit_btn = gr.Button("Run Live Pre-Audit", variant="secondary")
 
-        status_banner = gr.HTML(value=_EMPTY_BANNER)
+        status_banner = gr.HTML(value=build_empty_banner_html())
 
         with gr.Tabs():
             with gr.Tab("1. Audit Discrepancies & Visual Evidence"):
@@ -379,7 +394,12 @@ def build_gradio_blocks(api_app: FastAPI) -> gr.Blocks:
 
 
 def create_web_app() -> FastAPI:
-    """Create the unified FastAPI + Gradio application for local run & HF Spaces."""
+    """Create the unified FastAPI + Gradio application for local run & deployment."""
     api_app = create_app()
     demo = build_gradio_blocks(api_app)
-    return cast(FastAPI, gr.mount_gradio_app(api_app, demo, path="/"))
+    mount_kwargs: dict[str, Any] = {"path": "/"}
+    if _MOUNT_ACCEPTS_APP_STYLING:
+        mount_kwargs["theme"] = _build_workspace_theme()
+        mount_kwargs["css"] = WORKSPACE_CSS
+    mount_fn = cast(Any, gr.mount_gradio_app)
+    return cast(FastAPI, mount_fn(api_app, demo, **mount_kwargs))
